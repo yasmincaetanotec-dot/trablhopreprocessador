@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap');
+
+:root {
+    --background-start: #1c162c;
+    --background-end: #1a2a45;
+    --glass-bg: rgba(26, 30, 50, 0.5);
+    --border-color: rgba(128, 128, 128, 0.2);
+    --text-primary: #e1e1e6;
+    --text-secondary: #a8a8b3;
+    --text-label: #c4c4cc;
+    --editor-bg: #1a1a24;
+    --accent-start: #3772ff;
+    --accent-end: #8a3ffc;
+    --shadow-color: rgba(0, 0, 0, 0.25);
+}
+
+@keyframes background-pan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 10px var(--accent-start); }
+    50% { transform: scale(1.05); box-shadow: 0 0 25px var(--accent-start); }
+    100% { transform: scale(1); box-shadow: 0 0 10px var(--accent-start); }
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, var(--background-start), var(--background-end));
+    background-size: 200% 200%;
+    color: var(--text-primary);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 40px;
+    min-height: 100vh;
+    animation: background-pan 15s ease-in-out infinite;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1500px;
+    background: var(--glass-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px 40px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px 0 var(--shadow-color);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--text-secondary);
+}
+header h1, header h2, header h3 { margin: 4px 0; font-weight: 300; }
+header h1 { font-size: 1.2em; color: var(--text-primary); font-weight: 500; }
+header h3 { font-size: 0.9em; }
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+}
+.titulo{
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-size: 1.5em;
+
+}
+
+.editor-container {
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+}
+.editor-container label {
+    margin-bottom: 12px;
+    font-size: 1em;
+    font-weight: 500;
+    color: var(--text-label);
+}
+
+.code-editor {
+    background-color: var(--editor-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.tabs {
+    display: flex;
+    background-color: rgba(0,0,0,0.2);
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+    padding: 12px 18px;
+    cursor: pointer;
+    background-color: transparent;
+    border-right: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+.tab:not(.active):hover {
+    background-color: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+.tab.active {
+    background-color: var(--editor-bg);
+    color: var(--text-primary);
+    font-weight: 500;
+    border-bottom-color: transparent;
+}
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+}
+
+.tab .close-tab-btn { color: var(--text-secondary); font-size: 12px; padding: 2px; border-radius: 50%; visibility: hidden; opacity: 0; transition: all 0.2s ease; }
+.tab:hover .close-tab-btn { visibility: visible; opacity: 1; }
+.tab .close-tab-btn:hover { background-color: rgba(255,255,255,0.1); color: #fff; }
+
+.add-tab-btn { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 16px; padding: 12px; transition: color 0.2s ease; }
+.add-tab-btn:hover { color: #fff; }
+
+.tab-rename-input { background-color: var(--editor-bg); color: #fff; border: 1px solid var(--accent-start); padding: 2px 4px; font-family: 'Roboto Mono', monospace; width: 100px; border-radius: 4px; }
+
+.editor-content { display: flex; }
+.line-numbers { padding: 10px; color: var(--text-secondary); display: flex; flex-direction: column; text-align: right; user-select: none; border-right: 1px solid var(--border-color); font-size: 0.9em; }
+.line-numbers span { line-height: 21px; }
+
+.code-area { flex-grow: 1; background-color: transparent; border: none; color: var(--text-primary); padding: 10px; font-family: 'Roboto Mono', monospace; font-size: 1em; resize: none; outline: none; line-height: 21px; }
+.code-area::-webkit-scrollbar { width: 8px; }
+.code-area::-webkit-scrollbar-track { background: transparent; }
+.code-area::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.3); border-radius: 4px; }
+.code-area::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.5); }
+
+/* --- BOTÕES DE AÇÃO --- */
+.run-button-container { display: flex; align-items: center; justify-content: center; padding-top: 50px; }
+
+.run-button {
+    background: linear-gradient(45deg, var(--accent-start), var(--accent-end));
+    border: none;
+    border-radius: 50%;
+    width: 65px;
+    height: 65px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+    box-shadow: 0 0 20px rgba(55, 114, 255, 0.4);
+}
+.run-button:hover {
+    transform: scale(1.1);
+    animation: pulse 1.5s infinite;
+}
+.run-button i { color: white; font-size: 24px; padding-left: 5px; }
+
+.execute-link {
+    background: transparent;
+    border: 1px solid var(--accent-start);
+    color: var(--accent-start);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.execute-link:hover {
+    background-color: var(--accent-start);
+    color: white;
+    box-shadow: 0 0 15px rgba(55, 114, 255, 0.5);
+}
+
+footer { text-align: center; margin-top: 30px; font-weight: 300; color: var(--text-secondary); font-size: 0.9em; }

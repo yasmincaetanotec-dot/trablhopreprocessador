@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap');
+
+body {
+    background-color: #2b2b2b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.terminal {
+    width: 80%;
+    max-width: 800px;
+    height: 500px;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-header {
+    background-color: #3c3c3c;
+    padding: 8px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.terminal-buttons {
+    display: flex;
+}
+
+.btn {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+.btn.close { background-color: #ff5f56; }
+.btn.min { background-color: #ffbd2e; }
+.btn.max { background-color: #27c93f; }
+
+.terminal-title {
+    color: #ccc;
+    font-size: 14px;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.terminal-body {
+    padding: 15px;
+    color: #00ff00; /* Cor verde-limão clássica de terminal */
+    flex-grow: 1;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap; /* Mantém espaços e quebras de linha */
+}
+
+.terminal-body p {
+    margin: 0;
+}
+
+.terminal-body .prompt {
+    color: #00ff00;
+}
+
+.terminal-body .output {
+    color: #e0e0e0; /* Cor branca para a saída */
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pré-processador C</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1 class="titulo">Professor: Bazilio | Grupo: Carol, Leticia Urbano e Yasmin Caetano</h1>
+            <h2>Trabalho 01 - Disciplina Paradigmas de programação</h2>
+            <h3>Pré-processador para linguagem C</h3>
+        </header>
+
+        <main>
+            <div class="editor-container">
+                <label>Digite ou cole seu código aqui</label>
+                <div class="code-editor">
+                    <div class="tabs" id="inputTabsContainer">
+                        <button class="add-tab-btn"><i class="fas fa-plus"></i></button>
+                    </div>
+                    <div class="editor-content">
+                        <div class="line-numbers" id="inputLineNumbers"></div>
+                        <textarea id="codeInput" class="code-area" spellcheck="false"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="run-button-container">
+                <button id="runBtn" class="run-button" aria-label="Processar">
+                    <i class="fas fa-play"></i>
+                </button>
+            </div>
+
+            <div class="editor-container">
+                <label>Seu código pré-processado</label>
+                <div class="code-editor">
+                    <div class="tabs" id="outputTabsContainer"></div>
+                    <div class="editor-content">
+                        <div class="line-numbers" id="outputLineNumbers"></div>
+                        <textarea id="outputCode" class="code-area" readonly spellcheck="false"></textarea>
+                    </div>
+                </div>
+                <a href="#" class="execute-link" id="execute-link">Deseja executar? Clique aqui e espere a aba de excução</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Desenvolvido por Yasmin Caetano</p>
+        </footer>
+    </div> <script src="script.js"></script>
+</body>
+</html>
